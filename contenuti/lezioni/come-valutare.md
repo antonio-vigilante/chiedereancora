@@ -1,6 +1,6 @@
 ---
 titolo: Come valutare
-percorso: ""
+percorso: materiali-comuni
 ordine: 1
 data: 2026-12-31
 sommario: Ragioniamo insieme del modo migliore di fare le verifiche.
