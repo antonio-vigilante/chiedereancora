@@ -1,12 +1,12 @@
 {
   "titolo": "Chiedere ancora",
-  "descrizione": "Materiali da usare in classe e da riprendere a casa.",
-  "docente": "",
-  "intestazione": "",
-  "scuola": "",
+  "descrizione": "Lezioni di Scienze Umane",
+  "docente": "Antonio Vigilante",
+  "intestazione": "Antonio Vigilante",
+  "scuola": "Liceo \"Piccolomini\" Siena",
   "sitoScuola": "",
-  "immagine": "",
-  "immagineAlt": "",
+  "immagine": "home-mybw4ofs.jpg",
+  "immagineAlt": "Il \"Piccolomini\".",
   "repo": "antonio-vigilante/chiedereancora",
   "home": [
     "benvenuto"
