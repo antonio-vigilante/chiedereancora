@@ -1,0 +1,16 @@
+---
+// L'editor stava qui: il rinvio serve a chi ha ancora il vecchio indirizzo nei preferiti o sulla schermata Home
+import { via } from '../lib/contenuti.js';
+const editor = via('/admin/');
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${editor}`} />
+    <title>L'editor ha cambiato indirizzo</title>
+  </head>
+  <body><p>L'editor ora è qui: <a href={editor}>{editor}</a></p></body>
+</html>
