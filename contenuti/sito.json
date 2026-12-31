@@ -15,10 +15,18 @@
     {
       "id": "per-cominciare",
       "titolo": "Per cominciare",
-      "classe": "Classe di prova",
-      "disciplina": "",
+      "classe": "1A",
+      "disciplina": "Scienze Umane",
       "descrizione": "Una lezione d'esempio. Aprila nell'editor, cambiala, poi eliminala.",
-      "colore": "verde"
+      "colore": "azzurro"
+    },
+    {
+      "id": "2d",
+      "titolo": "Platone",
+      "classe": "2D",
+      "disciplina": "Pedagogia",
+      "descrizione": "",
+      "colore": "giallo"
     }
   ]
 }
