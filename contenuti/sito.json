@@ -28,6 +28,14 @@
       "disciplina": "Pedagogia",
       "descrizione": "",
       "colore": "giallo"
+    },
+    {
+      "id": "materiali-comuni",
+      "titolo": "Materiali comuni",
+      "classe": "",
+      "disciplina": "",
+      "descrizione": "",
+      "colore": "verde"
     }
   ]
 }
