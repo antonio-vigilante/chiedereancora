@@ -1,5 +1,5 @@
 ---
-titolo: "Per cominciare: ragioniamo di scuola"
+titolo: Ragioniamo di scuola
 tipo: riflessione
 percorso: materiali-comuni
 ordine: 1
