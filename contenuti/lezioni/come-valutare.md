@@ -9,11 +9,14 @@ sommario: Come coniugare serenità e apprendimento solido?
 # Verifiche orali
 
 Si possono fare in due modi: programmate o non programmate.
-## Programmate
-### Vantaggi
+
+1. Programmate
+
+Vantaggi
 - Voi siete meno in ansia
 - È possibile fare la verifica sul modulo intero
-### Svantaggi
+
+2. Svantaggi
 - Studiate solo prima dell'interrogazione, e dunque resta poco
 
 ::: concetto Problema
