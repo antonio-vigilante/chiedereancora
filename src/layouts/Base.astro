@@ -38,7 +38,7 @@ const ritorno = import.meta.env.PUBLIC_OTO_RITORNO; // solo per il sito di prese
             <nav class="altre" aria-label="Altre pagine">{altre.map(([nome, u]) => <a href={u}>{nome}</a>)}</nav></div>
         </div>
         <main id="contenuto"><slot /></main>
-        <footer class="pie" style={sito.docente ? undefined : 'border: 0'}><div class="largo"><span>{sito.docente}</span></div></footer>
+        <footer class="pie" style={sito.docente ? undefined : 'border: 0'}><div class="largo"><span>{sito.docente}</span><span>Questo sito è fatto con <a href="https://astro.build/" rel="noopener">Astro</a>, template <a href="https://github.com/antonio-vigilante/oto" rel="noopener">Oto</a>.</span></div></footer>
       </>
     )}
   </body>

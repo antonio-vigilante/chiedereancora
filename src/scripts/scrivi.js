@@ -234,7 +234,7 @@ document.addEventListener('visibilitychange', () => document.hidden && salvaAdes
 const STRUMENTI = [
   ['Titolo', () => riga('## ')], ['<b>G</b>', () => avvolgi('**'), 'Grassetto'], ['<i>C</i>', () => avvolgi('*'), 'Corsivo'], ['<mark>E</mark>', () => avvolgi('=='), 'Evidenzia'],
   // da qui in poi stanno sotto «Aggiungi»
-  ['Fonte @', fonte], ['Citazione', citazione], ['Immagine', immagine], ['PDF', documento], ['Video', video],
+  ['Fonte @', fonte], ['Citazione', citazione], ['Testo', lettura], ['Immagine', immagine], ['PDF', documento], ['Video', video],
   ['Mappa mentale', () => mappa('mappa')], ['Mappa concettuale', () => mappa('concetti')], ['Formula', scriviFormula], ['Test', domanda], ['Riquadro', riquadro], ['Elenco', () => riga('- ')],
 ];
 const IN_VISTA = 4;
@@ -444,14 +444,31 @@ async function fonte() {
   const testo = d.get('f') === 'g' ? `[@${k}${dove ? `, ${dove}` : ''}]` : `@${k}${dove ? ` [${dove}]` : ''}`;
   inserisci((a && !/[\s(]$/.test(area_.value.slice(0, a)) ? ' ' : '') + testo, a, b);
 }
+const sceltaFonte = () => `<label class="campo"><span>Fonte</span><select name="k"><option value="">Scrivo io la fonte</option>${[...st.bib.values()].map((v) => `<option value="${esc(v.chiave)}">${esc(v.breve)} ${esc(v.anno)}, ${esc(v.titolo)}</option>`).join('')}</select></label>`;
+const firmaDi = (d) => [d.get('k') && '@' + d.get('k'), d.get('dove').trim()].filter(Boolean).join(', ');
 async function citazione() {
   const scelto = area_.value.slice(area_.selectionStart, area_.selectionEnd);
-  const opzioni = [...st.bib.values()].map((v) => `<option value="${esc(v.chiave)}">${esc(v.breve)} ${esc(v.anno)}, ${esc(v.titolo)}</option>`).join('');
-  const d = await finestra('Citazione', `${area('Testo', 'testo', scelto, 5, 'required')}<label class="campo"><span>Fonte</span><select name="k"><option value="">Scrivo io la fonte</option>${opzioni}</select></label>${campo('Pagina, oppure fonte per esteso', 'dove', '', 'placeholder="p. 12"')}`);
+  const d = await finestra('Citazione', `${area('Testo', 'testo', scelto, 5, 'required')}${sceltaFonte()}${campo('Pagina, oppure fonte per esteso', 'dove', '', 'placeholder="p. 12"')}`);
   if (!d) return;
-  const k = d.get('k'), dove = d.get('dove').trim();
-  const f = [k && '@' + k, dove].filter(Boolean).join(', ');
+  const f = firmaDi(d);
   blocco(d.get('testo').trim().split('\n').map((r) => `> ${r}`.trimEnd()).join('\n') + (f ? `\n> — ${f}` : ''));
+}
+/** Un brano da leggere per intero: numerato, con la fonte e le note subito sotto */
+async function lettura() {
+  const scelto = area_.value.slice(area_.selectionStart, area_.selectionEnd);
+  const d = await finestra('Testo da leggere', `<label class="campo"><span>Tipo</span><select name="tipo"><option value="testo">Prosa: si numerano i paragrafi</option><option value="versi">Versi: si numerano ogni cinque</option></select></label>
+    ${campo('Titolo', 'titolo')}${area('Introduzione', 'intro', '', 3, '', 'Facoltativa: due righe per dire da dove viene il brano.')}
+    ${area('Testo', 'testo', scelto, 9, 'required', 'Una riga vuota separa i paragrafi, o le strofe. Per spiegare una parola scrivi subito dopo ^[la spiegazione].')}
+    ${sceltaFonte()}${campo('Pagina, oppure fonte per esteso', 'dove', '', 'required placeholder="p. 12"')}
+    <p class="aiuto">Il sito è pubblico: i brani lunghi devono essere liberi da diritti, traduzione compresa.</p>`, {
+    apri: (f) => { $('[name=k]', f).onchange = (e) => ($('[name=dove]', f).required = !e.target.value); },
+  });
+  if (!d) return;
+  // ciò che nel brano sembra un comando (un elenco, un titolo) resta testo
+  const riparo = (r) => r.trim().replace(/^(?:[-+*](?= )|#(?=#* )|>|[-=]+$)/, '\\$&').replace(/^(\d+)([.)])(?= )/, '$1\\$2');
+  const brano = d.get('testo').trim().split('\n').map((r) => `> ${riparo(r)}`.trimEnd()).join('\n');
+  const intro = d.get('intro').trim();
+  blocco(`::: ${d.get('tipo')}${d.get('titolo').trim() ? ' ' + d.get('titolo').trim() : ''}\n${intro ? intro + '\n\n' : ''}${brano}\n> — ${firmaDi(d)}\n:::`);
 }
 async function video() {
   const d = await finestra('Video da YouTube', campo('Indirizzo', 'url', '', 'type="url" required placeholder="https://youtu.be/…"') + campo('Titolo', 'titolo', '', '', 'È ciò che si legge prima di avviare il video.'));

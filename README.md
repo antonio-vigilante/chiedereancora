@@ -81,6 +81,21 @@ Il testo è Markdown. Ogni titolo `##` apre una nuova schermata nella vista per 
 > — @dewey1971, p. 12
 ```
 
+**Testi da leggere.** Un brano intero, con titolo, introduzione facoltativa e fonte. I paragrafi sono numerati, per ritrovarli in classe. Con `versi` al posto di `testo` si conservano gli a capo e si numera un verso ogni cinque. Le note scritte con `^[…]` o `[^1]` stanno subito sotto il brano:
+
+```
+::: testo L'oracolo
+Socrate parla ai giudici.
+
+> Il primo paragrafo, con una parola^[La spiegazione.] difficile.
+>
+> Il secondo paragrafo.
+> — @platone, 21b
+:::
+```
+
+Il sito è pubblico: i brani lunghi devono essere liberi da diritti, traduzione compresa.
+
 **Immagini.** `![descrizione](file.jpg "Didascalia")`, su una riga a sé.
 
 **PDF.** `[Titolo](file.pdf)`, con il file in `public/documenti/`. Nell'editor si aggiunge con «Aggiungi», poi «PDF»: al massimo 10 MB. Chiunque può aprire il file, che resta nella cronologia di GitHub anche dopo che l'hai tolto: niente nomi o dati degli studenti.
