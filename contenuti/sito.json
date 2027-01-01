@@ -15,20 +15,20 @@
   ],
   "percorsi": [
     {
-      "id": "classe-seconda",
-      "titolo": "Classe seconda",
-      "classe": "2D, 2A",
-      "disciplina": "Scienze umane ",
-      "descrizione": "",
-      "colore": "azzurro"
-    },
-    {
       "id": "2d",
       "titolo": "Platone",
       "classe": "2D",
       "disciplina": "Pedagogia",
       "descrizione": "",
       "colore": "giallo"
+    },
+    {
+      "id": "classe-seconda",
+      "titolo": "Classe seconda",
+      "classe": "2D, 2A",
+      "disciplina": "Scienze umane ",
+      "descrizione": "",
+      "colore": "azzurro"
     },
     {
       "id": "materiali-comuni",
