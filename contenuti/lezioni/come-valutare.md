@@ -19,6 +19,6 @@ Vantaggi
 Svantaggi
 - Studiate solo prima dell'interrogazione, e dunque resta poco
 
-::: concetto Problema
+::: riquadro Problema
 Esiste un modo per coniugare serenità e solidità?
 :::
