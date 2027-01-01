@@ -9,7 +9,6 @@
   "immagineAlt": "",
   "repo": "antonio-vigilante/chiedereancora",
   "home": [
-    "benvenuto",
     "come-valutare"
   ],
   "percorsi": [
@@ -37,5 +36,13 @@
       "descrizione": "",
       "colore": "verde"
     }
-  ]
+  ],
+  "risorse": [
+    {
+      "titolo": "Monimos",
+      "url": "https://www.monimos.org/",
+      "nota": "Un mio sito per la divulgazione della filosofia in prospettiva transculturale."
+    }
+  ],
+  "info": "## Antonio Vigilante \n\nInsegno Filosofia e Scienze Umane al Liceo \"Piccolomini\" di Siena. Ho un dottorato in Dinamiche formative e educazione alla politica. Sono direttore responsabile della rivista \"Educazione Aperta\" e direttore scientifico della collana \"Ianus. Educazione e trasformazione sociale\" presso Ledizioni di Milano. Scrivo anche su \"MicroMega\" e \"La ricerca\".\n\nTra i miei libri: *Senza cattedra. La scuola possibile*, Loescher, Torino 2026; *La stanza di fronte. Tre saggi di filosofia interculturale*, Ledizioni, Milano 2024; *Le dimore leggere. Saggio sull’etica buddhista*, Petite Plaisance, Pistoia 2021: *L’essere e il tu. Aldo Capitini in dialogo con Nishitani Keiji, Enrique Dussel e Murray Bookchin*, Petite Plaisance, Pistoia 2019; *Dell’attraversamento. Tolstoj, Schweitzer, Tagore*, Petite Plaisance, Pistoia 2018.\n"
 }
