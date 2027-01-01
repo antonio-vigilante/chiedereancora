@@ -6,6 +6,8 @@ data: 2027-01-01
 sommario: "*Contro la scuola*: una provocazione per analizzare insieme la scuola e quello che vogliamo fare *davvero* in classe."
 ---
 
+Un estratto dal mio @vigilante2026.
+
 1. ==A scuola non si apprende, se non in modo accidentale==. Perché ==l’apprendimento è impossibile senza interesse==, ed è semplicemente impossibile provare interesse contemporaneamente per più di dieci discipline, e per tutti
 gli argomenti di quelle discipline. Si apprende quando, in modo casuale,
 uno dei temi proposti incontra un nostro reale interesse. Per tutto il resto
