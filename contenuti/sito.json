@@ -16,11 +16,11 @@
   "percorsi": [
     {
       "id": "materiali-comuni",
-      "titolo": "Materiali comuni",
+      "titolo": "Per cominciare",
       "classe": "",
       "disciplina": "",
       "descrizione": "",
-      "colore": "verde"
+      "colore": "giallo"
     },
     {
       "id": "classe-seconda",
