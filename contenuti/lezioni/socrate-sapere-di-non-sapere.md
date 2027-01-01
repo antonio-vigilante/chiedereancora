@@ -31,18 +31,18 @@ Socrate interroga le persone che passano per esperte: politici, poeti, artigiani
 Non è modestia, e non è una resa. Chi è sicuro di sapere non cerca più. Chi si accorge di non sapere ha un motivo per cominciare.
 
 ::: testo L'oracolo di Delfi
-Un amico di Socrate ha chiesto all'oracolo se esista qualcuno più sapiente di lui. La risposta è stata: nessuno. Ecco come Socrate racconta ai giudici la propria reazione. La traduzione è dell'Ottocento: qualche parola è spiegata nelle note.
+Un amico di Socrate ha chiesto all'oracolo se esista qualcuno più sapiente di lui. La risposta è stata: nessuno. Ecco come Socrate racconta ai giudici la propria reazione.
 
-> Dunque, udendo io quelle parole, pensai: «Che mai dice l'Iddio? nelle parole sue che mai nasconde? perché io non ho coscienza, né punto né poco, di essere sapiente. Che mai dice, affermando che io sono sapientissimo? certo non mentisce, ché non gli è lecito». E molto tempo stetti in dubitazione^[Rimasi a lungo nel dubbio.] che mai volesse Egli dire. Poi e con fatica, mi fui messo così a cercare.
+> Quando lo seppi, pensai: «Che cosa dice il dio? Che cosa nasconde il suo enigma? Io so bene di non essere sapiente, né molto né poco. Che cosa intende, allora, quando afferma che sono il più sapiente? Di certo non mente: non gli è permesso^[Per Socrate un dio non può mentire: sarebbe contrario alla sua natura.]». Per molto tempo non riuscii a capire che cosa volesse dire. Poi, con grande fatica, mi misi a cercare in questo modo.
 >
-> Andai a un di quei che paiono sapienti, e fra me dissi: «Or, se mai, smentirò il vaticinio^[La profezia, cioè la risposta dell'oracolo.] e mostrerò all'oracolo che più sapiente di me è colui: tu dicesti me». E riguardandolo bene (non c'è bisogno che dica il nome, era un de' politici) ecco che mi avvenne. Messomi a conversare con lui, mi parve che quest'uomo ben paresse sapiente ad altri molti uomini, e massimamente a sé medesimo, ma che non fosse. E mi provai di mostrarglielo: – Tu sì credi essere sapiente, ma non sei –. E tosto a lui, e a molti che ivi erano presenti, venni in odio.
+> Andai da uno di quelli che hanno fama di essere sapienti. Lì, pensavo, avrei smentito l'oracolo e gli avrei risposto: «Quest'uomo è più sapiente di me, e tu dicevi che lo ero io». Lo esaminai a fondo. Non serve che ne dica il nome: era un politico. Parlando con lui, mi sembrò che apparisse sapiente a molti altri e soprattutto a sé stesso, ma che non lo fosse. Provai allora a mostrargli che credeva di essere sapiente, e invece non lo era. Così mi feci odiare da lui e da molti dei presenti.
 >
-> Andatomene via, ragionai fra me, e così dissi: «Son più sapiente io di questo uomo; imperocché^[Perché.], a vedere, niuno^[Nessuno.] di noi due sa nulla di bello e di buono, ma costui crede sapere, e non sa; io non so, ma non credo né anche sapere. E pare che per cotesta piccolezza sia più sapiente io, perciò che non credo sapere quello che non so».
-> — @platoneacri, 21b-d
+> Andandomene, ragionavo tra me: «Io sono più sapiente di quest'uomo. Forse nessuno di noi due sa niente di bello e di buono. Lui però crede di sapere qualcosa, e non lo sa; io non lo so, ma nemmeno credo di saperlo. Sembra dunque che io sia più sapiente di lui almeno in questa piccola cosa: ciò che non so, non credo nemmeno di saperlo».
+> — Platone, *Apologia di Socrate*, 21b-d, traduzione di Claude
 :::
 
 ::: classe Sul testo
-Nel paragrafo 2, perché Socrate viene «in odio» ai presenti? Nel paragrafo 3, qual è la «piccolezza» che lo rende più sapiente?
+Nel paragrafo 2, perché Socrate si fa odiare? Nel paragrafo 3, qual è la «piccola cosa» che lo rende più sapiente?
 :::
 
 ::: concetto Sapere di non sapere
