@@ -1,9 +1,9 @@
 ---
-titolo: Le verifiche e i voti
+titolo: I voti
 percorso: materiali-comuni
 ordine: 2
 data: 2026-12-31
-sommario: Come coniugare serenità e apprendimento solido?
+sommario: Qualche principio di base.
 ---
 
 I voti dovrebbero servire per capire se si sta lavorando bene. Sono un semplice mezzo in vista del fine, che è l'apprendimento. Diventano invece il fine: **si studia per il voto**. E il lavoro del docente diventa **mettere voti**.
@@ -42,4 +42,21 @@ Se avete preso tre a un'interrogazione e poi otto alla verifica di recupero, sec
 
 :::riquadro Terzo principio
 Abbiamo il massimo rispetto per l'aritmetica, ma il voto finale nasce da un confronto, non da un gioco di numeri.
+:::
+
+## È importante l'auto valutazione 
+
+Ognuno si fa una certa idea di come è *andato* all'interrogazione o al compito. Spesso questa idea è esatta, a volte non lo è. È molto importante, quando si mette un voto, coinvolgere la studentessa. Intanto perché lo richiede la legge: lo Statuto delle studentesse e degli studenti (DPR 249/1998) lega la valutazione all'attivazione di un processo di autovalutazione, e il D.Lgs. 62/2017 chiede che la valutazione la promuova. E poi perché vuole dire riconoscere la studentessa come soggetto, come interlocutrice e come persona che può e deve prendersi carico in prima persona della sua crescita culturale.
+
+:::riquadro Quarto principio
+Quando metto un voto devo tenere conto della tua autovalutazione. Se il voto pensato da me e quello proposto da te sono diversi, ci confrontiamo. 
+:::
+
+## Posso sbagliare
+
+Una delle accuse più frequenti rivolte ai docenti è quella di essere ingiusti, di *fare preferenze*. In qualche caso l'accusa può non essere infondata, anche se per lo più non si tratta di *preferenze*, ma di *bias* di cui il docente è inconsapevole. Per quanta attenzione si ponga alla valutazione, è impossibile sfuggire all'accusa. Il problema è nella valutazione stessa. Quando si mette in voto si fa un'operazione delicata e difficile: si applica un criterio quantitativo a una cosa che è qualitativa. Gli studi dicono che uno stesso compito può essere valutato in modo significativamente diverso da dieci docenti diversi, e anche sei campi, come la matematica e il latino, in cui sembra che gli errori siano oggettivi.
+
+:::riquadro Quinto principio
+
+Posso sbagliare. Per stanchezza, ad esempio, o perché le condizioni ambientali non mi consentono di ascoltarti con la calma necessaria (succede) o per altre ragioni. In genere mi correggo nelle verifiche successive, ma è importante che tu mi faccia notare che ritieni la mia valutazione errata. 
 :::
