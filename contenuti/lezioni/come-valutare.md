@@ -54,7 +54,7 @@ Quando metto un voto devo tenere conto della tua autovalutazione. Se il voto pen
 
 ## Posso sbagliare
 
-Una delle accuse più frequenti rivolte ai docenti è quella di essere ingiusti, di *fare preferenze*. In qualche caso l'accusa può non essere infondata, anche se per lo più non si tratta di *preferenze*, ma di *bias* di cui il docente è inconsapevole. Per quanta attenzione si ponga alla valutazione, è impossibile sfuggire all'accusa. Il problema è nella valutazione stessa. Quando si mette in voto si fa un'operazione delicata e difficile: si applica un criterio quantitativo a una cosa che è qualitativa. Gli studi dicono che uno stesso compito può essere valutato in modo significativamente diverso da dieci docenti diversi, e anche sei campi, come la matematica e il latino, in cui sembra che gli errori siano oggettivi.
+Una delle accuse più frequenti rivolte ai docenti è quella di essere ingiusti, di *fare preferenze*. In qualche caso l'accusa può non essere infondata, anche se per lo più non si tratta di *preferenze*, ma di *bias* di cui il docente è inconsapevole. Per quanta attenzione si ponga alla valutazione, è impossibile sfuggire all'accusa. Il problema è nella valutazione stessa. Quando si mette in voto si fa un'operazione delicata e difficile: si applica un criterio quantitativo a una cosa che è qualitativa. Gli studi dicono che uno stesso compito può essere valutato in modo significativamente diverso da dieci docenti diversi, e anche sei campi, come la matematica e il latino, in cui sembra che gli errori siano oggettivi (vedi @corsini2023).
 
 :::riquadro Quinto principio
 
