@@ -1,6 +1,6 @@
 ---
 titolo: Platone, educare per cambiare la città
-percorso: 2d
+percorso: classe-seconda
 ordine: 3
 data: 2027-01-01
 sommario: Atene ha condannato a morte l'uomo più giusto. Platone si chiede come dovrebbe essere una città in cui non possa più succedere.
