@@ -20,5 +20,5 @@ Svantaggi
 - Studiate solo prima dell'interrogazione, e dunque resta poco
 
 ::: concetto Problema
-Esiste una terza possibilità?
+Esiste un modo per coniugare serenità e solidità?
 :::
