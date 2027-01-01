@@ -44,7 +44,7 @@ Se avete preso tre a un'interrogazione e poi otto alla verifica di recupero, sec
 Abbiamo il massimo rispetto per l'aritmetica, ma il voto finale nasce da un confronto, non da un gioco di numeri.
 :::
 
-## È importante l'auto valutazione 
+## È importante l'autovalutazione 
 
 Ognuno si fa una certa idea di come è *andato* all'interrogazione o al compito. Spesso questa idea è esatta, a volte non lo è. È molto importante, quando si mette un voto, coinvolgere la studentessa. Intanto perché lo richiede la legge: lo Statuto delle studentesse e degli studenti (DPR 249/1998) lega la valutazione all'attivazione di un processo di autovalutazione, e il D.Lgs. 62/2017 chiede che la valutazione la promuova. E poi perché vuole dire riconoscere la studentessa come soggetto, come interlocutrice e come persona che può e deve prendersi carico in prima persona della sua crescita culturale.
 
