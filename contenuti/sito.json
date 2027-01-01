@@ -15,11 +15,11 @@
   ],
   "percorsi": [
     {
-      "id": "per-cominciare",
-      "titolo": "Per cominciare",
-      "classe": "1A",
-      "disciplina": "Scienze Umane",
-      "descrizione": "Una lezione d'esempio. Aprila nell'editor, cambiala, poi eliminala.",
+      "id": "classe-seconda",
+      "titolo": "Classe seconda",
+      "classe": "2D, 2A",
+      "disciplina": "Scienze umane ",
+      "descrizione": "",
       "colore": "azzurro"
     },
     {
