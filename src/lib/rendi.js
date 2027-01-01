@@ -242,8 +242,8 @@ md.renderer.rules.fence = (t, i, o, env, self) => {
 };
 
 /* ---------- Approfondimenti ---------- */
-function perApprofondire(elenco, env) {
-  const voci = elenco.map(({ opera, titolo, url, nota }) => {
+function voci(elenco, env) {
+  return elenco.map(({ opera, titolo, url, nota }) => {
     const n = nota ? `<p>${riga(md, nota, env)}</p>` : '';
     if (opera) {
       const v = env.bib.get(opera);
@@ -255,9 +255,12 @@ function perApprofondire(elenco, env) {
     try { sito = new URL(url).hostname.replace(/^www\./, ''); } catch { /* indirizzo incompleto */ }
     return `<li><span class="che"><a href="${esc(url)}" rel="noopener">${esc(titolo || sito || url)}</a>${titolo && sito ? ` <small>${esc(sito)}</small>` : ''}</span>${n}</li>`;
   }).join('');
-  if (!voci) return '';
+}
+function perApprofondire(elenco, env) {
+  const html = voci(elenco, env);
+  if (!html) return '';
   env.indice.push({ id: 'per-approfondire', testo: 'Per approfondire', html: 'Per approfondire' });
-  return `<section class="approfondimenti"><h2 id="per-approfondire">Per approfondire</h2><ul>${voci}</ul></section>\n`;
+  return `<section class="approfondimenti"><h2 id="per-approfondire">Per approfondire</h2><ul>${html}</ul></section>\n`;
 }
 
 /**
@@ -279,4 +282,7 @@ export function rendi(testo, { bib = new Map(), risolvi = (s) => s, approfondime
     opere: opere.map((v) => ({ chiave: v.chiave, html: formatta(v) })),
   };
 }
+/** Le voci della pagina Risorse: siti con titolo, indirizzo e una nota facoltativa */
+export const rendiRisorse = (elenco, { bib = new Map(), risolvi = (s) => s } = {}) =>
+  voci(elenco, { bib, risolvi, citati: new Set(), mancanti: new Set() });
 export const rendiRiga = (s) => md.renderInline(s || '', { bib: new Map(), risolvi: (x) => x, citati: new Set(), mancanti: new Set() });

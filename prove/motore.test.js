@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { archivio, formatta, leggiBib, scriviVoce } from '../src/lib/bib.js';
-import { cartellaDi, rendi, youtube, leggiTest } from '../src/lib/rendi.js';
+import { cartellaDi, rendi, rendiRisorse, youtube, leggiTest } from '../src/lib/rendi.js';
 import { leggiLezione, scriviLezione } from '../src/lib/lezione.js';
 import { leggiAlbero } from '../src/lib/mappe.js';
 
@@ -90,4 +90,10 @@ test('formule', () => {
   const t = r('## Il caso $x^2$').indice[0];
   assert.equal(t.id, 'il-caso-x-2');
   assert.match(t.html, /^Il caso <span class="katex"/);
+});
+test('risorse: titolo, sito e nota; gli indirizzi non web non diventano collegamenti', () => {
+  assert.equal(rendiRisorse([{ titolo: 'Treccani', url: 'https://www.treccani.it/', nota: 'Una *enciclopedia*.' }]),
+    '<li><span class="che"><a href="https://www.treccani.it/" rel="noopener">Treccani</a> <small>treccani.it</small></span><p>Una <em>enciclopedia</em>.</p></li>');
+  assert.doesNotMatch(rendiRisorse([{ titolo: 'No', url: 'javascript:alert(1)' }]), /<a/);
+  assert.equal(rendiRisorse([]), '');
 });
