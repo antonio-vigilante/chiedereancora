@@ -1,7 +1,7 @@
 ---
 titolo: "Per cominciare: ragioniamo di scuola"
 percorso: materiali-comuni
-ordine: 2
+ordine: 1
 data: 2027-01-01
 sommario: "*Contro la scuola*: una provocazione per analizzare insieme la scuola e quello che vogliamo fare *davvero* in classe."
 ---
