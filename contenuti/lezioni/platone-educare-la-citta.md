@@ -1,7 +1,7 @@
 ---
 titolo: Platone, educare per cambiare la città
 percorso: 2d
-ordine: 2
+ordine: 3
 data: 2027-01-01
 sommario: Atene ha condannato a morte l'uomo più giusto. Platone si chiede come dovrebbe essere una città in cui non possa più succedere.
 obiettivi:
@@ -9,17 +9,16 @@ obiettivi:
   - Raccontare il mito della caverna e dire che cosa c'entra con l'educazione
   - Collegare le parti dell'anima alle classi della città
   - Discutere chi è incluso e chi è escluso dal progetto di Platone
-bozza: true
 ---
 
 ## Da dove nasce la domanda
 
-Platone nasce ad Atene nel 427 a.C. in una famiglia aristocratica. Ha circa vent'anni quando incontra Socrate, e meno di trenta quando la città lo condanna a morte. Non è un errore qualunque: se una democrazia può uccidere un uomo giusto, che cosa non funziona?
+Platone nasce ad Atene nel 427 a.C. in una famiglia aristocratica. Ha circa vent'anni quando incontra Socrate, e meno di trenta quando la città lo condanna a morte. Se una democrazia può uccidere un uomo giusto, che cosa non funziona?
 
 La sua risposta passa dall'educazione. Intorno al 387 fonda una scuola, l'==Accademia==, dove si fa filosofia discutendo insieme. Anche le sue opere sono quasi tutte dialoghi.
 
 ::: classe Prima di cominciare
-Secondo te una città giusta si ottiene con buone leggi o con una buona educazione? Alza la mano, poi spiega perché.
+Secondo te una città giusta si ottiene con buone leggi o con una buona educazione? Spiega perché.
 :::
 
 ## Le idee
