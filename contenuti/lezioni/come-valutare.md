@@ -16,7 +16,7 @@ Vantaggi
 - Voi siete meno in ansia
 - È possibile fare la verifica sul modulo intero
 
-2. Svantaggi
+Svantaggi
 - Studiate solo prima dell'interrogazione, e dunque resta poco
 
 ::: concetto Problema
