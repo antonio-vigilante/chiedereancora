@@ -1,9 +1,9 @@
 ---
-titolo: Come valutare
+titolo: Le verifiche
 percorso: materiali-comuni
 ordine: 2
 data: 2026-12-31
-sommario: Ragioniamo insieme del modo migliore di fare le verifiche.
+sommario: Come coniugare serenità e apprendimento solido?
 ---
 
 # Verifiche orali
