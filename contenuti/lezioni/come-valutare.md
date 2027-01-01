@@ -1,7 +1,7 @@
 ---
 titolo: Come valutare
 percorso: materiali-comuni
-ordine: 1
+ordine: 2
 data: 2026-12-31
 sommario: Ragioniamo insieme del modo migliore di fare le verifiche.
 ---
