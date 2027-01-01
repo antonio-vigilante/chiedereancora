@@ -106,6 +106,12 @@ test('risorse: titolo, sito e nota; gli indirizzi non web non diventano collegam
   assert.doesNotMatch(rendiRisorse([{ titolo: 'No', url: 'javascript:alert(1)' }]), /<a/);
   assert.equal(rendiRisorse([]), '');
 });
+test('riquadri con etichetta libera e titolo facoltativo', () => {
+  assert.match(r('::: riquadro Problema\nE *se*?\n:::').html, /<aside class="riquadro libero"><p class="etichetta">Problema<\/p>\s*<p>E <em>se<\/em>\?<\/p>\s*<\/aside>/);
+  assert.match(r('::: riquadro Per discutere | Un <b>titolo</b>\nx\n:::').html, /etichetta">Per discutere<\/p><p class="titolo">Un &lt;b&gt;titolo&lt;\/b&gt;<\/p>/);
+  assert.doesNotMatch(r('::: riquadro\nx\n:::').html, /etichetta|titolo/);
+  assert.match(r('::: concetto A | B\nx\n:::').html, /Concetto chiave<\/p><p class="titolo">A \| B</);
+});
 test('testi da leggere: paragrafi e versi numerati, note sotto il testo', () => {
   const p = r('Prima[^a].\n\n::: testo Titolo\nIntro.\n\n> Uno^[Glossa].\n>\n> Due.\n> — @x, p. 1\n:::\n\n[^a]: In fondo.').html;
   assert.match(p, /<section class="testo testo"><p class="etichetta">Testo<\/p><p class="titolo">Titolo<\/p>\s*<p>Intro\.<\/p>/);

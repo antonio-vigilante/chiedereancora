@@ -147,6 +147,14 @@ Rifai il test.
 :::
 ```
 
+Con `riquadro` l'etichetta la scegli tu. Dopo una barra puoi aggiungere un titolo:
+
+```
+::: riquadro Problema | La terza possibilità
+Esiste un altro modo di valutare?
+:::
+```
+
 ## In classe
 
 **Presenta**, in cima a ogni lezione, la apre a tutto schermo, una sezione alla volta. Si avanza con le frecce, con il telecomando o scorrendo col dito; Esc per uscire. Le mappe mentali partono chiuse e si aprono un ramo alla volta. L'indirizzo di una lezione seguito da `#in-classe` la apre già così.

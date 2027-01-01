@@ -184,7 +184,7 @@ cite { font-style: italic; }
 .riquadro > :last-child { margin-bottom: 0; }
 .prosa .riquadro .etichetta { margin: 0 0 0.35rem; font-size: 0.95rem; font-weight: 650; color: var(--tenue); }
 .prosa .riquadro .titolo, .test > .titolo { font-size: 1.25rem; font-weight: 750; line-height: 1.25; margin: 0 0 0.5rem; }
-.riquadro.concetto { background: none; border: 3px solid var(--c); }
+.riquadro.concetto, .riquadro.libero { background: none; border: 3px solid var(--c); }
 .riquadro.attivita, .riquadro.classe { background: color-mix(in srgb, var(--c) 28%, var(--carta)); }
 .prosa .riquadro.attivita .etichetta, .prosa .riquadro.classe .etichetta { color: inherit; }
 
@@ -376,7 +376,7 @@ html.in-classe body { overflow: hidden; }
   .provenienza { margin: 1rem 0 0; font-size: 0.9rem; overflow-wrap: anywhere; }
   .prosa [data-indirizzo]::after { content: ' (' attr(data-indirizzo) ')'; font-weight: 400; font-size: 0.9em; overflow-wrap: anywhere; }
   .testo figure { break-inside: auto; }
-  .riquadro:not(.concetto) { border: 1px solid; }
+  .riquadro:not(.concetto, .libero) { border: 1px solid; }
   .footnote-backref, .approfondimenti small { display: none; }
   .scorri, .prosa pre, .mentale { overflow: visible; }
   .prosa pre { white-space: pre-wrap; }

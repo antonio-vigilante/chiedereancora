@@ -651,8 +651,21 @@ async function domanda() {
 }
 async function riquadro() {
   const scelto = area_.value.slice(area_.selectionStart, area_.selectionEnd);
-  const d = await finestra('Riquadro', `<label class="campo"><span>Tipo</span><select name="tipo"><option value="concetto">Concetto chiave</option><option value="attivita">Attività</option><option value="classe">In classe: consegna per la lezione</option><option value="casa">A casa: non compare nella vista per la classe</option></select></label>${campo('Titolo', 'titolo')}${area('Testo', 'testo', scelto, 5, 'required')}`);
-  if (d) blocco(`::: ${d.get('tipo')}${d.get('titolo').trim() ? ' ' + d.get('titolo').trim() : ''}\n${d.get('testo').trim()}\n:::`);
+  const d = await finestra('Riquadro', `<label class="campo"><span>Tipo</span><select name="tipo"><option value="concetto">Concetto chiave</option><option value="attivita">Attività</option><option value="classe">In classe: consegna per la lezione</option><option value="casa">A casa: non compare nella vista per la classe</option><option value="riquadro">Altro: scrivi tu l'etichetta</option></select></label><div hidden>${campo('Etichetta', 'etichetta', '', 'required disabled placeholder="Problema"')}</div>${campo('Titolo (facoltativo)', 'titolo')}${area('Testo', 'testo', scelto, 5, 'required')}`, {
+    apri: (f) => {
+      const tipo = $('[name=tipo]', f), etichetta = $('[name=etichetta]', f);
+      tipo.onchange = () => {
+        const libera = tipo.value === 'riquadro';
+        etichetta.closest('div').hidden = etichetta.disabled = !libera; // disabilitata, non blocca l'invio
+        if (libera) etichetta.focus();
+      };
+    },
+  });
+  if (!d) return;
+  const titolo = d.get('titolo').trim();
+  // la barra separa l'etichetta dal titolo: dentro l'etichetta non può stare
+  const capo = d.get('tipo') === 'riquadro' ? [`riquadro ${d.get('etichetta').replaceAll('|', ' ').trim()}`, titolo].filter(Boolean).join(' | ') : [d.get('tipo'), titolo].filter(Boolean).join(' ');
+  blocco(`::: ${capo}\n${d.get('testo').trim()}\n:::`);
 }
 
 /* ---------- Pubblicazione ---------- */

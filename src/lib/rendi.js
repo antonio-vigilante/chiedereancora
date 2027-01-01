@@ -182,6 +182,17 @@ function riquadri(md) {
       },
     });
   }
+  // etichetta scelta da chi scrive: «::: riquadro Problema | Titolo», con il titolo facoltativo
+  const libero = /^riquadro(?:\s+(.*))?$/i;
+  md.use(contenitore, 'riquadro', {
+    validate: (p) => libero.test(p.trim()),
+    render: (t, i) => {
+      if (t[i].nesting < 0) return '</aside>\n';
+      const [etichetta, ...resto] = (libero.exec(t[i].info.trim())[1] || '').split('|');
+      const capo = (classe, testo) => (testo.trim() ? `<p class="${classe}">${md.utils.escapeHtml(testo.trim())}</p>` : '');
+      return `<aside class="riquadro libero">${capo('etichetta', etichetta)}${capo('titolo', resto.join('|'))}\n`;
+    },
+  });
 }
 
 /* ---------- Testi da leggere: prosa o versi, numerati, con le note subito sotto ---------- */
