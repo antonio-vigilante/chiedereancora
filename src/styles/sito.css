@@ -48,7 +48,7 @@ button { cursor: pointer; }
 .altre { display: none; margin-top: 1.25rem; }
 .altre a { display: block; padding: 0.7rem 0; font-size: 1.3rem; font-weight: 750; line-height: 1.2; text-decoration: none; }
 .altre a:hover { text-decoration: underline; }
-/* sul telefono il menu sta tutto dietro un solo tasto: prima le lezioni, in fondo le altre pagine */
+/* sul telefono il menu sta tutto dietro un solo tasto: prima i materiali, in fondo le altre pagine */
 @media (max-width: 39.99rem) {
   .barra nav { display: none; }
   .hamburger { display: grid; flex: none; }
@@ -82,7 +82,18 @@ button { cursor: pointer; }
 .percorso .descrizione { margin: 0.8rem 0 0; max-width: 34ch; }
 @media (min-width: 52rem) { .percorso .largo { grid-template-columns: 5fr 7fr; gap: 3rem; } }
 
-/* Menu di tutte le lezioni */
+/* Avvisi: brevi, in cima alla home */
+.avvisi { padding-bottom: clamp(2rem, 5vw, 3.5rem); }
+.avvisi h2 { font-size: 1.5rem; margin-bottom: 0.8rem; }
+.avvisi ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; max-width: 52rem; }
+.avvisi li { border-left: 6px solid var(--c); }
+.avvisi a { display: block; padding: 0.3rem 0 0.3rem 1rem; text-decoration: none; }
+.avvisi small { display: block; color: var(--tenue); font-size: 1rem; font-weight: 600; }
+.avvisi strong { font-size: 1.2rem; line-height: 1.3; }
+.avvisi a > span { display: block; margin-top: 0.15rem; }
+.avvisi a:hover strong { text-decoration: underline; }
+
+/* Menu di tutti i materiali */
 #menu { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 0 0 3rem; overflow: auto; background: var(--carta); color: var(--inchiostro); }
 .testa-menu { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; }
 .testa-menu p { margin: 0; font-size: clamp(1.9rem, 5vw, 2.6rem); font-weight: 750; letter-spacing: -0.03em; }
@@ -98,6 +109,9 @@ button { cursor: pointer; }
 .gruppo-percorso > a { font-weight: 750; font-size: 1.12rem; text-decoration: none; }
 .gruppo-percorso ol { margin: 0.3rem 0 0; padding: 0; list-style: none; }
 .gruppo-percorso li a { display: block; padding: 0.5rem 0; line-height: 1.35; text-decoration: none; }
+.gruppo-percorso small { display: block; color: var(--tenue); font-size: 0.95rem; font-weight: 400; }
+.verso-archivio { margin: 1.25rem 0 0; }
+.verso-archivio a { display: inline-block; padding: 0.5rem 0; font-weight: 650; }
 .gruppo-percorso a:hover { text-decoration: underline; }
 .gruppo-percorso [aria-current] { font-weight: 700; }
 .lista { padding-top: clamp(1.5rem, 4vw, 3rem); }
@@ -106,12 +120,20 @@ button { cursor: pointer; }
 .elenco li:last-child { border-bottom: 2px solid; }
 .elenco a { display: grid; grid-template-columns: 2.4rem 1fr; padding: 1rem 0; text-decoration: none; }
 .elenco .n { font-size: 1.3rem; font-weight: 750; line-height: 1.3; }
-.elenco .n + span > strong { display: block; font-size: 1.3rem; line-height: 1.3; font-weight: 700; }
-.elenco a:hover .n + span > strong { text-decoration: underline; text-decoration-thickness: 2px; }
-.elenco .n + span > span { display: block; margin-top: 0.25rem; }
+.elenco.senza-numeri a { grid-template-columns: 1fr; }
+.elenco .voce-testo > small { display: block; font-size: 1rem; font-weight: 600; }
+.elenco .voce-testo > strong { display: block; font-size: 1.3rem; line-height: 1.3; font-weight: 700; }
+.elenco a:hover .voce-testo > strong { text-decoration: underline; text-decoration-thickness: 2px; }
+.elenco .voce-testo > span { display: block; margin-top: 0.25rem; }
 .bozza { display: inline-block; font-size: 0.85rem; font-weight: 650; border: 1.5px solid; border-radius: 99px; padding: 0 0.6rem; }
 
-/* Lezione */
+/* Archivio */
+.archivio section { margin-top: 2.5rem; }
+.archivio section h2 { font-size: 1.5rem; margin-bottom: 0.8rem; }
+.archiviato { margin: 0.9rem 0 0; }
+.testata .dove + .archiviato { margin: -0.3rem 0 0.9rem; }
+
+/* Pagina di un testo */
 .testata { background: var(--c); color: var(--nero); padding: clamp(1.75rem, 5vw, 3.75rem) 0 clamp(1.75rem, 4vw, 3rem); }
 .testata .dove { margin: 0 0 0.9rem; font-weight: 600; }
 .testata h1 { font-size: clamp(2.2rem, 6.4vw, 4.2rem); line-height: 1.02; letter-spacing: -0.03em; max-width: 17ch; }

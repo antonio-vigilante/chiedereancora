@@ -1,15 +1,22 @@
 ---
 import Base from '../../layouts/Base.astro';
 import stileFormule from 'katex/dist/katex.min.css?url'; // solo nelle lezioni che ne contengono
-import { percorsi, sito, via } from '../../lib/contenuti.js';
+import { sito, tuttiPercorsi, via } from '../../lib/contenuti.js';
+import { dataEstesa, inArchivio } from '../../lib/lezione.js';
 import { rendiRiga, senzaSegni } from '../../lib/rendi.js';
 export function getStaticPaths() {
-  return percorsi.flatMap((p) => p.lezioni.map((l, i) => ({
-    params: { id: l.id },
-    props: { l, p, n: i + 1, prima: p.lezioni[i - 1], dopo: p.lezioni[i + 1] },
-  })));
+  return tuttiPercorsi.flatMap((p) => {
+    const fila = p.lezioni.filter((l) => l.tipo !== 'avviso'); // un avviso non è una tappa del percorso
+    return p.suoi.map((l) => {
+      const i = fila.findIndex((x) => x.id === l.id);
+      return { params: { id: l.id }, props: { l, p, n: fila[i]?.n, prima: fila[i - 1], dopo: i < 0 ? undefined : fila[i + 1] } };
+    });
+  });
 }
 const { l, p, n, prima, dopo } = Astro.props;
+const archiviato = inArchivio(l, sito.percorsi);
+const scade = !archiviato && l.tipo === 'avviso' && l.fino;
+const nome = [l.tipo + (n ? ` ${n}` : ''), ['avviso', 'segnalazione'].includes(l.tipo) && dataEstesa(l.data)].filter(Boolean).join(', ');
 // l'obiettivo continua la frase «Alla fine saprai»: minuscola la prima lettera, anche dopo un segno come **
 const minuscola = (s) => s.replace(/^[*_=~]*./u, (x) => x.toLowerCase());
 ---
@@ -18,7 +25,8 @@ const minuscola = (s) => s.replace(/^[*_=~]*./u, (x) => x.toLowerCase());
   <article data-colore={p.colore}>
     <header class="testata">
       <div class="largo">
-        <p class="dove"><a href={p.via}>{p.titolo}</a>, lezione {n}{l.bozza && ' (bozza)'}</p>
+        <p class="dove"><a href={p.via}>{p.titolo}</a>, {nome}{l.bozza && ' (bozza)'}</p>
+        {(archiviato || scade) && <p class="archiviato" data-dopo={scade || undefined} hidden={!archiviato}><em class="bozza">Archiviato</em></p>}
         <h1 set:html={rendiRiga(l.titolo)} />
         {l.sommario && <p class="sommario" set:html={rendiRiga(l.sommario)} />}
         {l.obiettivi.length > 0 && (
@@ -29,8 +37,8 @@ const minuscola = (s) => s.replace(/^[*_=~]*./u, (x) => x.toLowerCase());
       </div>
     </header>
     <div class="largo corpo">
-      {l.indice.length > 1 ? (
-        <details class="indice"><summary>In questa lezione</summary><ol>{l.indice.map((v) => <li><a href={`#${v.id}`} set:html={v.html} /></li>)}</ol></details>
+      {l.indice.length > 2 ? (
+        <details class="indice"><summary>Indice</summary><ol>{l.indice.map((v) => <li><a href={`#${v.id}`} set:html={v.html} /></li>)}</ol></details>
       ) : <span></span>}
       <div class="prosa">
         <Fragment set:html={l.html} />
@@ -38,14 +46,14 @@ const minuscola = (s) => s.replace(/^[*_=~]*./u, (x) => x.toLowerCase());
           <section class="opere"><h2>Opere citate</h2><ul class="voci">{l.opere.map((o) => <li id={`rif-${o.chiave}`}><span class="voce" set:html={o.html} /></li>)}</ul></section>
         )}
         {(prima || dopo) && (
-          <nav class="vicine" aria-label="Altre lezioni del percorso">
-            {prima && <a href={via(`/lezioni/${prima.id}/`)}><span>Lezione precedente</span><strong set:html={rendiRiga(prima.titolo)} /></a>}
-            {dopo && <a class="poi" href={via(`/lezioni/${dopo.id}/`)}><span>Lezione successiva</span><strong set:html={rendiRiga(dopo.titolo)} /></a>}
+          <nav class="vicine" aria-label="Altri materiali del percorso">
+            {prima && <a href={via(`/lezioni/${prima.id}/`)}><span>Precedente</span><strong set:html={rendiRiga(prima.titolo)} /></a>}
+            {dopo && <a class="poi" href={via(`/lezioni/${dopo.id}/`)}><span>Successiva</span><strong set:html={rendiRiga(dopo.titolo)} /></a>}
           </nav>
         )}
       </div>
     </div>
-    <div class="regia" role="toolbar" aria-label="Lezione in classe">
+    <div class="regia" role="toolbar" aria-label="Vista per la classe">
       <button type="button" aria-label="Sezione precedente">←</button>
       <button type="button" aria-label="Sezione successiva">→</button>
       <p aria-live="polite"></p>

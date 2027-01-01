@@ -1,6 +1,6 @@
 # Oto
 
-Oto è un modello Astro per pubblicare lezioni da proiettare in classe e da usare a casa per studiare. Le lezioni si scrivono anche dal telefono, dalla pagina `/admin/` del sito stesso.
+Oto è un modello Astro per pubblicare lezioni e altri materiali da proiettare in classe e da usare a casa per studiare. I testi si scrivono anche dal telefono, dalla pagina `/admin/` del sito stesso.
 
 Un progetto di Antonio Vigilante, realizzato con Claude.
 
@@ -20,42 +20,60 @@ Apri `/admin/`: la pagina spiega come creare un token limitato a quel solo repos
 
 Ciò che scrivi si salva da sé sul dispositivo. Con **Pubblica** la lezione, le sue immagini, i PDF e le eventuali novità della bibliografia vanno su GitHub insieme, in un solo commit; il sito si aggiorna quando viene ricostruito. Se la lezione è cambiata altrove nel frattempo, l'editor avvisa prima di sostituirla.
 
-Se hai cambiato più lezioni, usa **Pubblica tutto** nell'elenco: fa un solo commit. Una bozza mai pubblicata viene salvata su GitHub senza ricostruire il sito.
+Se hai cambiato più testi, usa **Pubblica tutto** nell'elenco: fa un solo commit. Una bozza mai pubblicata viene salvata su GitHub senza ricostruire il sito.
 
 Il token resta nel browser. Usa l'editor solo su dispositivi tuoi, non sul computer dell'aula. Se il repository è pubblico, chiunque può leggervi anche le bozze.
 
+## I tipi di testo
+
+| | |
+|---|---|
+| **Lezione** | ciò che si studia; è l'unica a essere numerata nel percorso |
+| **Riflessione** | un testo per pensare e discutere |
+| **Scheda** | esercizi, griglie, istruzioni |
+| **Segnalazione** | un libro, un film, una mostra, un sito |
+| **Avviso** | una comunicazione breve, con la data, in cima alla home |
+
+Il tipo si sceglie quando si crea un testo e si cambia nelle sue impostazioni. Un avviso può avere una scadenza, «Mostra fino al»: dal giorno dopo passa da solo in archivio. Il sito è pubblico: negli avvisi niente nomi o dati degli studenti.
+
+## L'archivio
+
+Con **Archivia**, nelle impostazioni di un testo, lo togli dalla home, dal menu e dal percorso senza cancellarlo: il suo indirizzo funziona ancora e il testo si trova nella pagina **Archivio**. Nella scheda **Sito** puoi archiviare un percorso intero, per esempio a fine anno. **Ripristina** rimette tutto com'era. L'archivio è pubblico: per nascondere un testo usa la bozza.
+
 ## Come è ordinato il sito
 
-La home mostra le lezioni su cui si sta lavorando. Si scelgono con «Mostra nella home», quando si crea o si modifica una lezione, oppure tutte insieme nella scheda **Sito** dell'editor; l'elenco sta in `home`, dentro `contenuti/sito.json`. Se non ne è scelta nessuna, la home mostra l'elenco completo.
+La home mostra gli avvisi e i testi su cui si sta lavorando. Questi si scelgono con «Mostra nella home», quando si crea o si modifica un testo, oppure tutte insieme nella scheda **Sito** dell'editor; l'elenco sta in `home`, dentro `contenuti/sito.json`. Se non ne è scelto nessuno, la home mostra l'elenco completo.
 
 Il titolo del sito compare in grande nella home. In alto a sinistra, in ogni pagina, può esserci un nome diverso: si scrive in «Nome nell'intestazione», nella scheda **Sito**. Se manca, si legge il titolo.
 
 Accanto al titolo la home può mostrare un'immagine, per esempio la tua foto o quella della scuola, e il nome della scuola con un collegamento al suo sito. Si aggiungono nella scheda **Sito**.
 
-Il menu **Lezioni**, presente in ogni pagina, le raccoglie tutte per classe, disciplina e percorso. Classe e disciplina si indicano nel percorso: per stare insieme devono essere scritte esattamente allo stesso modo. Ogni percorso ha anche una pagina sua.
+Il menu **Materiali**, presente in ogni pagina, raccoglie tutti i testi per classe, disciplina e percorso. Classe e disciplina si indicano nel percorso: per stare insieme devono essere scritte esattamente allo stesso modo. Ogni percorso ha anche una pagina sua.
 
 La pagina **Info** contiene le informazioni generali, la pagina **Risorse** i collegamenti ad altri siti. Si scrivono nella scheda **Sito** e stanno in `contenuti/sito.json`: `info` è un testo in Markdown, `risorse` un elenco di voci con `titolo`, `url` e `nota` (facoltativa).
 
-Sul telefono il menu si apre con un solo tasto: prima le lezioni, poi la bibliografia e, in fondo, Risorse e Info.
+Sul telefono il menu si apre con un solo tasto: prima i materiali, poi la bibliografia e, in fondo, Risorse e Info.
 
 ## Dove stanno le cose
 
 | | |
 |---|---|
-| `contenuti/lezioni/*.md` | una lezione per file |
+| `contenuti/lezioni/*.md` | un testo per file, di qualunque tipo |
 | `contenuti/bibliografia.bib` | le opere, in BibTeX (va bene l'esportazione di Zotero) |
-| `contenuti/sito.json` | titolo, nome nell'intestazione, docente, scuola, immagine, lezioni in home, percorsi, pagine Info e Risorse |
+| `contenuti/sito.json` | titolo, nome nell'intestazione, docente, scuola, immagine, testi in home, percorsi (con `archiviato: true` se sono in archivio), pagine Info e Risorse |
 | `public/immagini/` | le immagini |
 | `public/documenti/` | i PDF |
 
-Intestazione di una lezione:
+Intestazione di un testo:
 
 ```yaml
 ---
 titolo: Non si può non comunicare
+tipo: lezione                # oppure riflessione, scheda, segnalazione, avviso; se manca è una lezione
 percorso: comunicazione      # l'id di un percorso in sito.json
 ordine: 1
 data: 2027-01-11
+fino: 2027-01-20             # solo per gli avvisi: l'ultimo giorno in cui si vede
 sommario: Una o due frasi.
 obiettivi:
   - Distinguere contenuto e relazione
@@ -65,6 +83,7 @@ approfondimenti:             # la sezione «Per approfondire», in fondo
   - titolo: Nome del sito
     url: https://esempio.it
 bozza: true                  # non compare sul sito
+archiviato: true             # sta solo nell'archivio
 ---
 ```
 

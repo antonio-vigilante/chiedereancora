@@ -96,6 +96,7 @@
 .righe .voce-appro { display: flex; align-items: center; gap: 0.5rem; }
 .voce-appro > button:first-child { flex: 1; min-width: 0; }
 #editor .voce-appro .secondario { flex: none; width: 2.9rem; padding: 0; text-align: center; border: 1.5px solid var(--riga); }
+.in-archivio { margin-top: 2rem; }
 .scheda-lezione + .scheda-lezione { border-top: 0; margin-top: -0.5rem; }
 .vista-formula { min-height: 5.5rem; display: grid; align-content: center; margin-bottom: 1rem; padding: 0.5rem 0.8rem; border-radius: 8px; background: var(--velo); }
 .vista-formula > * { margin: 0; min-width: 0; }

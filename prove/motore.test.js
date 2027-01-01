@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { archivio, formatta, leggiBib, scriviVoce } from '../src/lib/bib.js';
 import { cartellaDi, rendi, rendiRiga, rendiRisorse, senzaSegni, youtube, leggiTest } from '../src/lib/rendi.js';
-import { leggiLezione, scriviLezione } from '../src/lib/lezione.js';
+import { inArchivio, leggiLezione, scaduto, scriviLezione } from '../src/lib/lezione.js';
 import { leggiAlbero } from '../src/lib/mappe.js';
 
 const BIB = `@book{dewey1971, author={Dewey, John}, title={Comunit\\\`{a} e potere}, publisher={La Nuova Italia}, address={Firenze}, year=1971}
@@ -15,6 +15,21 @@ test('bibliografia: titolo, editore, città anno', () => {
   assert.equal(formatta(bib.get('dewey1971')), 'Dewey J., <cite>Comunità e potere</cite>, La Nuova Italia, Firenze 1971b.');
   assert.equal(formatta(bib.get('x')), 'Rossi A., Bianchi U., Verdi P., <cite>T</cite>, in «R», n. 2, 2020, pp. 1–9.');
   assert.equal(leggiBib(scriviVoce(leggiBib(BIB)[0]))[0].campi.title, "Comunit\\`{a} e potere");
+});
+test('tipi e archivio: i file vecchi sono lezioni e non cambiano', () => {
+  const vecchio = '---\ntitolo: a\npercorso: p\nordine: 1\n---\n\nCiao\n';
+  assert.equal(leggiLezione(vecchio).tipo, 'lezione');
+  assert.equal(scriviLezione(leggiLezione(vecchio)), vecchio);
+  assert.equal(leggiLezione('---\ntipo: boh\n---\n').tipo, 'lezione');
+  const avviso = leggiLezione('---\ntitolo: a\ntipo: avviso\npercorso: p\nordine: 1\nfino: 2027-01-15\narchiviato: true\n---\n\nCiao\n', 'a');
+  assert.deepEqual(leggiLezione(scriviLezione(avviso), 'a'), avviso);
+  assert.equal(scaduto(avviso, '2027-01-15'), false);
+  assert.equal(scaduto(avviso, '2027-01-16'), true);
+  assert.equal(scaduto({ ...avviso, tipo: 'scheda' }, '2027-01-16'), false);
+  const l = leggiLezione(vecchio);
+  assert.equal(inArchivio(l, [{ id: 'p' }], '2027-01-01'), false);
+  assert.equal(inArchivio(l, [{ id: 'p', archiviato: true }], '2027-01-01'), true);
+  assert.equal(inArchivio(avviso, [], '2027-01-01'), true);
 });
 test('citazioni', () => {
   assert.match(r('Come dice @x.').html, />Rossi et al\. 2020<\/a>\./);

@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import Elenco from '../components/Elenco.astro';
 import Menu from '../components/Menu.astro';
-import { classi, dove, home, risolvi, sito, via } from '../lib/contenuti.js';
+import { avvisi, classi, dove, home, risolvi, sito, via } from '../lib/contenuti.js';
+import { dataEstesa } from '../lib/lezione.js';
 import { rendiRiga } from '../lib/rendi.js';
 
 // Nei siti già in uso queste voci possono mancare
@@ -22,6 +24,20 @@ const sitoScuola = /^https?:\/\//i.test(indirizzo) ? indirizzo : indirizzo && !i
       </div>
     )}
   </section>
+  {avvisi.length > 0 && (
+    <section class="largo avvisi" aria-labelledby="avvisi">
+      <h2 id="avvisi">Avvisi</h2>
+      <ul>
+        {avvisi.map((l) => (
+          <li data-colore={l.p.colore} data-fino={l.fino || undefined}><a href={via(`/lezioni/${l.id}/`)}>
+            <small>{[dataEstesa(l.data), l.p.id && l.p.titolo].filter(Boolean).join(', ')}</small>
+            <strong set:html={rendiRiga(l.titolo)} />{l.bozza && <em class="bozza">bozza</em>}
+            {l.sommario && <span set:html={rendiRiga(l.sommario)} />}
+          </a></li>
+        ))}
+      </ul>
+    </section>
+  )}
   {home.map((p) => (
     <section class="percorso" data-colore={p.colore}>
       <div class="largo">
@@ -30,18 +46,11 @@ const sitoScuola = /^https?:\/\//i.test(indirizzo) ? indirizzo : indirizzo && !i
           <h2><a href={p.via}>{p.titolo}</a></h2>
           {p.descrizione && <p class="descrizione">{p.descrizione}</p>}
         </div>
-        <ol class="elenco">
-          {p.lezioni.map((l) => (
-            <li><a href={via(`/lezioni/${l.id}/`)}>
-              <span class="n">{l.n}</span>
-              <span><strong set:html={rendiRiga(l.titolo)} />{l.bozza && <em class="bozza">bozza</em>}{l.sommario && <span set:html={rendiRiga(l.sommario)} />}</span>
-            </a></li>
-          ))}
-        </ol>
+        <Elenco testi={p.lezioni} />
       </div>
     </section>
   ))}
   {!home.length && (classi.length
     ? <div class="largo"><Menu /></div>
-    : <p class="largo">Non ci sono ancora lezioni.</p>)}
+    : <p class="largo">Non ci sono ancora materiali.</p>)}
 </Base>

@@ -1,8 +1,8 @@
-// Editor delle lezioni: lavora nel browser, conserva le modifiche sul dispositivo
+// Editor dei testi: lavora nel browser, conserva le modifiche sul dispositivo
 // e le pubblica su GitHub quando lo decidi tu.
 import { cartellaDi, rendi, rendiRiga, senzaSegni, slug, youtube } from '../lib/rendi.js';
 import { archivio, esc, formatta, leggiBib, proponiChiave, scriviVoce } from '../lib/bib.js';
-import { COLORI, leggiLezione, scriviLezione } from '../lib/lezione.js';
+import { COLORI, TIPI, dataEstesa, inArchivio, leggiLezione, oggi, scaduto, scriviLezione } from '../lib/lezione.js';
 import { BIB, CARTELLA, SITO, base64, carica, impronta, provaScrittura, pubblica } from '../lib/github.js';
 import { FORMULA, formula } from '../lib/formule.js';
 import { attiva } from './interattivi.js';
@@ -83,7 +83,7 @@ const chiuso = () => !st.conto && !palestra;
 
 async function avvia() {
   if (chiuso()) return vai('collega');
-  vista.innerHTML = '<p class="aiuto" style="margin-top:2rem">Carico le lezioni…</p>';
+  vista.innerHTML = '<p class="aiuto" style="margin-top:2rem">Carico i testi…</p>';
   let d;
   try {
     if (st.conto) d = await carica(st.conto);
@@ -111,7 +111,7 @@ async function avvia() {
       if (nome === 'bib') { st.bibTesto = v.testo; st.bibSporca = true; if (st.conto) st.oid[BIB] = v.oid; }
       else if (nome === 'sito') { st.sito = v.sito; st.sitoSporco = true; if (st.conto) st.oid[SITO] = v.oid; }
       else if (nome.startsWith('img:')) st.immagini.set(nome.slice(4), v);
-      else { const id = nome.slice(4); st.lezioni.set(id, { ...v.lezione, sporca: true, inRete: !!st.lezioni.get(id)?.inRete }); if (st.conto) st.oid[CARTELLA + nome.slice(4) + '.md'] = v.oid; }
+      else { const id = nome.slice(4); st.lezioni.set(id, { tipo: 'lezione', fino: '', archiviato: false, ...v.lezione, sporca: true, inRete: !!st.lezioni.get(id)?.inRete }); if (st.conto) st.oid[CARTELLA + nome.slice(4) + '.md'] = v.oid; }
     }
   } catch { /* senza memoria locale si lavora lo stesso */ }
   st.sito.percorsi ||= [];
@@ -183,38 +183,47 @@ function mettiInHome(id, si) {
   toccaSito();
 }
 
-/* ---------- Lezioni ---------- */
+/* ---------- Materiali ---------- */
 const daPubblicare = () => [...st.lezioni.values()].filter((l) => l.sporca).map((l) => l.id);
+const archiviata = (l) => inArchivio(l, st.sito.percorsi);
+const perche = (l) => (l.archiviato ? '' : scaduto(l) ? 'scaduto' : 'percorso archiviato');
 function vediLezioni() {
   const gruppi = [...st.sito.percorsi, { id: null, titolo: 'Senza percorso', colore: 'giallo' }];
   const noti = new Set(st.sito.percorsi.map((p) => p.id));
-  const di = (p) => [...st.lezioni.values()].filter((l) => (p.id === null ? !noti.has(l.percorso) : l.percorso === p.id)).sort((a, b) => a.ordine - b.ordine);
-  vista.innerHTML = `${avvisoProva()}<div class="testa-vista"><h1>Lezioni</h1><button type="button" class="pulsante" id="nuova">Nuova lezione</button></div>${st.conto && daPubblicare().length > 1 ? `<p><button type="button" class="secondario" id="pubblica">Pubblica tutto (${daPubblicare().length} lezioni)</button></p>` : ''}` +
+  const tutte = [...st.lezioni.values()], via = tutte.filter(archiviata).sort((a, b) => b.data.localeCompare(a.data));
+  const di = (p) => tutte.filter((l) => !archiviata(l) && (p.id === null ? !noti.has(l.percorso) : l.percorso === p.id)).sort((a, b) => a.ordine - b.ordine);
+  const segno = (t) => (t ? ` <em class="bozza">${t}</em>` : '');
+  const voce = (x) => `<li><button type="button" data-id="${esc(x.id)}"><strong>${rendiRiga(x.titolo)}</strong>${segno(x.tipo !== 'lezione' && x.tipo)}${segno(x.bozza && 'bozza')}${archiviata(x) ? segno(perche(x)) : segno(x.tipo === 'avviso' ? x.fino && `fino al ${dataEstesa(x.fino)}` : st.sito.home.includes(x.id) && 'in home')}${x.sporca ? '<span class="stato">da pubblicare</span>' : ''}</button></li>`;
+  vista.innerHTML = `${avvisoProva()}<div class="testa-vista"><h1>Materiali</h1><button type="button" class="pulsante" id="nuova">Nuovo testo</button></div>${st.conto && daPubblicare().length > 1 ? `<p><button type="button" class="secondario" id="pubblica">Pubblica tutto (${daPubblicare().length} testi)</button></p>` : ''}` +
     gruppi.map((p) => {
       const l = di(p);
-      return l.length ? `<section data-colore="${esc(p.colore)}"><h2>${esc(p.titolo)}</h2><ul class="righe">${l.map((x) =>
-        `<li><button type="button" data-id="${esc(x.id)}"><strong>${rendiRiga(x.titolo)}</strong>${x.bozza ? ' <em class="bozza">bozza</em>' : ''}${st.sito.home.includes(x.id) ? ' <em class="bozza">in home</em>' : ''}${x.sporca ? '<span class="stato">da pubblicare</span>' : ''}</button></li>`).join('')}</ul></section>` : '';
-    }).join('') + (st.lezioni.size ? '' : '<p>Non ci sono ancora lezioni.</p>');
+      return l.length ? `<section data-colore="${esc(p.colore)}"><h2>${esc(p.titolo)}</h2><ul class="righe">${l.map(voce).join('')}</ul></section>` : '';
+    }).join('') + (via.length ? `<details class="scheda-lezione in-archivio" ${via.some((l) => l.sporca) ? 'open' : ''}><summary>Archivio (${via.length})</summary><ul class="righe">${via.map(voce).join('')}</ul></details>` : '') + (st.lezioni.size ? '' : '<p>Non ci sono ancora testi.</p>');
   $('#nuova').onclick = nuovaLezione;
   if ($('#pubblica')) $('#pubblica').onclick = () => manda(...daPubblicare());
   $$('[data-id]', vista).forEach((b) => (b.onclick = () => apriLezione(b.dataset.id)));
 }
 
+const sceltaTipo = (ora) => `<label class="campo"><span>Tipo</span><select name="tipo">${Object.entries(TIPI).map(([k, [n]]) => `<option value="${k}" ${k === ora ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`;
+const campoFino = (fino) => `<div data-per="avviso">${campo('Mostra fino al', 'fino', fino, 'type="date"', 'Facoltativo. Dal giorno dopo l\'avviso passa da solo in archivio, che è pubblico. Il sito lo leggono tutti: niente nomi o dati degli studenti.')}</div>`;
+/** Mostra le voci che servono al tipo scelto: gli avvisi hanno una scadenza e stanno sempre in cima alla home */
+const adattaTipo = (r, tipo) => $$('[data-per]', r).forEach((x) => (x.hidden = (x.dataset.per === 'avviso') !== (tipo === 'avviso')));
 const sceltaPercorso = (ora) => `<label class="campo"><span>Percorso</span><select name="percorso">${st.sito.percorsi.map((p) =>
-  `<option value="${esc(p.id)}" ${p.id === ora ? 'selected' : ''}>${esc(p.titolo)}${p.classe ? ` (${esc(p.classe)})` : ''}</option>`).join('')}<option value="" ${st.sito.percorsi.some((p) => p.id === ora) ? '' : 'selected'}>Nessuno</option></select></label>`;
+  `<option value="${esc(p.id)}" ${p.id === ora ? 'selected' : ''}>${esc(p.titolo)}${p.classe ? ` (${esc(p.classe)})` : ''}${p.archiviato ? ', archiviato' : ''}</option>`).join('')}<option value="" ${st.sito.percorsi.some((p) => p.id === ora) ? '' : 'selected'}>Nessuno</option></select></label>`;
 
 async function nuovaLezione() {
-  const d = await finestra('Nuova lezione', campo('Titolo', 'titolo', '', 'required autocomplete="off"') + sceltaPercorso(st.sito.percorsi[0]?.id) + '<label class="spunta"><input type="checkbox" name="home" checked><span>Mostra nella home</span></label>', { conferma: 'Crea' });
+  const d = await finestra('Nuovo testo', sceltaTipo('lezione') + campo('Titolo', 'titolo', '', 'required autocomplete="off"') + sceltaPercorso(st.sito.percorsi.find((p) => !p.archiviato)?.id) + campoFino('') + '<label class="spunta" data-per="altri"><input type="checkbox" name="home" checked><span>Mostra nella home</span></label>', {
+    conferma: 'Crea',
+    apri: (f) => { const t = $('[name=tipo]', f); t.onchange = () => adattaTipo(f, t.value); t.onchange(); $('[name=titolo]', f).focus(); },
+  });
   if (!d || !d.get('titolo').trim()) return;
-  const titolo = d.get('titolo').trim(), percorso = d.get('percorso');
+  const titolo = d.get('titolo').trim(), percorso = d.get('percorso'), tipo = d.get('tipo');
   let id = slug(titolo);
   for (let i = 2; st.lezioni.has(id); i++) id = `${slug(titolo)}-${i}`;
   const ordine = Math.max(0, ...[...st.lezioni.values()].filter((l) => l.percorso === percorso).map((l) => l.ordine)) + 1;
-  const oggi = new Date();
-  const data = [oggi.getFullYear(), oggi.getMonth() + 1, oggi.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
-  st.lezioni.set(id, { id, titolo, percorso, ordine, data, sommario: '', obiettivi: [], approfondimenti: [], bozza: false, altro: {}, testo: '', nuova: true });
+  st.lezioni.set(id, { id, titolo, tipo, percorso, ordine, data: oggi(), fino: tipo === 'avviso' ? d.get('fino') : '', sommario: '', obiettivi: [], approfondimenti: [], bozza: false, archiviato: false, altro: {}, testo: '', nuova: true });
   segnaSporca(id);
-  mettiInHome(id, d.has('home'));
+  mettiInHome(id, tipo !== 'avviso' && d.has('home'));
   apriLezione(id);
 }
 
@@ -247,16 +256,18 @@ function apriLezione(id) {
   const tasti = STRUMENTI.map(([n, , t], i) => `<button type="button" data-s="${i}" ${t ? `aria-label="${t}" title="${t}"` : ''}>${n}</button>`);
   vista.innerHTML = `<div data-colore="${esc(colore)}" id="lavoro">
     <div class="testa-vista"><h1>${rendiRiga(l.titolo)}</h1></div>
-    <details class="scheda-lezione"><summary>Impostazioni della lezione</summary><div>
+    <details class="scheda-lezione"><summary>Impostazioni</summary><div>
       <p class="aiuto">In titolo, sommario e obiettivi puoi scrivere **grassetto**, *corsivo* e ==evidenziato==.</p>
-      ${campo('Titolo', 'titolo', l.titolo)}
+      ${campo('Titolo', 'titolo', l.titolo)}${sceltaTipo(l.tipo)}${campoFino(l.fino)}
       <div class="due">${sceltaPercorso(l.percorso)}${campo('Posizione nel percorso', 'ordine', l.ordine, 'type="number" inputmode="numeric" min="0"')}${campo('Data', 'data', l.data, 'type="date"')}</div>
       ${area('Sommario', 'sommario', l.sommario, 3)}
       ${area('Obiettivi', 'obiettivi', l.obiettivi.join('\n'), 3, '', 'Uno per riga. Compaiono sotto «Alla fine saprai».')}
-      <label class="spunta"><input type="checkbox" name="home" ${st.sito.home.includes(id) ? 'checked' : ''}><span>Mostra nella home</span></label>
+      <label class="spunta" data-per="altri"><input type="checkbox" name="home" ${st.sito.home.includes(id) ? 'checked' : ''}><span>Mostra nella home</span></label>
       <label class="spunta"><input type="checkbox" name="bozza" ${l.bozza ? 'checked' : ''}><span>Bozza: conservala su GitHub senza mostrarla sul sito</span></label>
+      <p class="aiuto" id="stato-archivio"></p>
+      <button type="button" class="secondario" id="archivia"></button>
       <button type="button" class="secondario" id="scarica">Scarica il file</button>
-      <button type="button" class="secondario pericolo" id="elimina">Elimina la lezione</button>
+      <button type="button" class="secondario pericolo" id="elimina">Elimina</button>
     </div></details>
     <details class="scheda-lezione" id="appro"><summary></summary><div></div></details>
     <div class="attrezzi">
@@ -265,10 +276,23 @@ function apriLezione(id) {
       <div class="altri" id="altri" hidden>${tasti.slice(IN_VISTA).join('')}</div>
       <div class="proposte" hidden></div>
     </div>
-    <div class="fogli" data-modo="scrivi"><textarea id="testo" aria-label="Testo della lezione" placeholder="Scrivi qui la lezione. I pulsanti in alto inseriscono citazioni, immagini, video, mappe e test. Ogni «Titolo» apre una nuova schermata in classe.">${esc(l.testo)}</textarea><div id="anteprima" class="prosa"></div></div></div>`;
+    <div class="fogli" data-modo="scrivi"><textarea id="testo" aria-label="Testo" placeholder="Scrivi qui. I pulsanti in alto inseriscono citazioni, immagini, video, mappe e test. Ogni «Titolo» apre una nuova schermata in classe.">${esc(l.testo)}</textarea><div id="anteprima" class="prosa"></div></div></div>`;
   area_ = $('#testo');
   attiva($('#anteprima'));
 
+  const vediArchivio = () => {
+    $('#archivia').textContent = l.archiviato ? 'Ripristina' : 'Archivia';
+    $('#stato-archivio').textContent = !archiviata(l) ? 'Un testo archiviato esce dalla home, dal menu e dal percorso. Resta pubblico nella pagina «Archivio» e i collegamenti già dati funzionano ancora.'
+      : l.archiviato ? 'Questo testo è in archivio.' : scaduto(l) ? 'Questo avviso è scaduto, perciò è in archivio. Per rimetterlo in vista cambia la data in «Mostra fino al».' : 'Questo testo è in archivio perché lo è il suo percorso. Puoi ripristinare il percorso nella scheda «Sito».';
+  };
+  adattaTipo(vista, l.tipo);
+  vediArchivio();
+  $('#archivia').onclick = () => {
+    l.archiviato = !l.archiviato;
+    segnaSporca(id);
+    vediArchivio();
+    avvisa(`${l.archiviato ? 'Messo in archivio' : 'Tolto dall\'archivio'}: tocca «Pubblica» per aggiornare il sito.`);
+  };
   $('.scheda-lezione').addEventListener('input', (e) => {
     const { name, value, checked } = e.target;
     if (name === 'bozza') l.bozza = checked;
@@ -277,6 +301,8 @@ function apriLezione(id) {
     else if (name === 'obiettivi') l.obiettivi = value.split('\n').map((s) => s.trim()).filter(Boolean);
     else if (name === 'titolo') { l.titolo = value.trim() || id; $('#lavoro h1').innerHTML = rendiRiga(l.titolo); }
     else l[name] = value;
+    if (name === 'tipo') adattaTipo(vista, value);
+    vediArchivio();
     if (name === 'percorso') $('#lavoro').dataset.colore = st.sito.percorsi.find((p) => p.id === value)?.colore || 'giallo';
     salvaTraPoco(id);
   });
@@ -312,7 +338,7 @@ async function toccaAppro(b, a, cambia, nota) {
     if (x) { x.togli ? a.splice(i, 1) : (a[i] = x); cambia(); }
   }
 }
-/* Approfondimenti: letture dalla bibliografia e siti, in fondo alla lezione */
+/* Approfondimenti: letture dalla bibliografia e siti, in fondo al testo */
 function vediAppro(l) {
   const a = l.approfondimenti ||= []; // le modifiche salvate prima di questa funzione non hanno il campo
   $('#appro summary').textContent = a.length ? `Approfondimenti (${a.length})` : 'Approfondimenti';
@@ -321,7 +347,7 @@ function vediAppro(l) {
     const v = st.bib.get(x.opera);
     return v ? `<strong>${esc(v.titolo)}</strong><small>${esc(v.breve)} ${esc(v.anno)}</small>` : `<strong>@${esc(x.opera)}</strong><small>Manca in bibliografia</small>`;
   };
-  $('#appro > div').innerHTML = `<p class="aiuto">Letture e siti per chi vuole saperne di più. Compaiono in fondo alla lezione, sotto «Per approfondire».</p>
+  $('#appro > div').innerHTML = `<p class="aiuto">Letture e siti per chi vuole saperne di più. Compaiono in fondo al testo, sotto «Per approfondire».</p>
     ${righeAppro(a, nome)}
     <p><button type="button" class="secondario" data-n="opera">Aggiungi una lettura</button> <button type="button" class="secondario" data-n="sito">Aggiungi un sito</button></p>`;
   const cambia = () => { segnaSporca(l.id); if (st.id === l.id) { vediAppro(l); anteprima(); } };
@@ -369,7 +395,7 @@ function anteprima() {
   if (!l || !p) return;
   const r = rendi(l.testo, { bib: st.bib, approfondimenti: l.approfondimenti, risolvi });
   const avviso = r.mancanti.length ? `<p class="avviso">Mancano in bibliografia: ${r.mancanti.map((k) => '@' + esc(k)).join(', ')}</p>` : '';
-  p.innerHTML = r.html.trim() ? avviso + r.html + (r.opere.length ? `<section class="opere"><h2>Opere citate</h2><ul class="voci">${r.opere.map((o) => `<li id="rif-${esc(o.chiave)}"><span class="voce">${o.html}</span></li>`).join('')}</ul></section>` : '') : '<p class="aiuto">Qui vedrai la lezione come apparirà agli studenti.</p>';
+  p.innerHTML = r.html.trim() ? avviso + r.html + (r.opere.length ? `<section class="opere"><h2>Opere citate</h2><ul class="voci">${r.opere.map((o) => `<li id="rif-${esc(o.chiave)}"><span class="voce">${o.html}</span></li>`).join('')}</ul></section>` : '') : '<p class="aiuto">Qui vedrai il testo come apparirà agli studenti.</p>';
 }
 
 /* ---------- Inserimenti ---------- */
@@ -498,7 +524,7 @@ function allega(titolo, est, url) {
 }
 const MEGA = 10; // un invio troppo pesante a GitHub fallisce, e uno studente lo scarica dal telefono
 async function documento() {
-  const d = await finestra('PDF', `${campo('File', 'file', '', 'type="file" accept="application/pdf,.pdf" required', `Al massimo ${MEGA} MB.`)}${campo('Titolo', 'titolo', '', 'required autocomplete="off"', 'È il collegamento che si legge nella lezione.')}
+  const d = await finestra('PDF', `${campo('File', 'file', '', 'type="file" accept="application/pdf,.pdf" required', `Al massimo ${MEGA} MB.`)}${campo('Titolo', 'titolo', '', 'required autocomplete="off"', 'È il collegamento che si legge nel testo.')}
     <p class="aiuto">Chiunque potrà aprire il file: non deve contenere nomi o dati degli studenti.</p>`);
   const file = d?.get('file'), titolo = d?.get('titolo').trim().replace(/[[\]\n]/g, ' ');
   if (!file?.size || !titolo) return;
@@ -681,21 +707,21 @@ const occupa = (si) => $$('#pubblica, #elimina').forEach((b) => {
   else b.textContent = b.dataset.testo || 'Pubblica';
 });
 
-/** Dice che cosa è uscito e che cosa resta: «Pubblica» manda solo la lezione aperta */
+/** Dice che cosa è uscito e che cosa resta: «Pubblica» manda solo il testo aperto */
 function esito(lezioni, soloBozze, testi) {
   const nomi = (l) => l.map((x) => `«${senzaSegni(x.titolo)}»`).join(', ');
   const fuori = lezioni.filter((l) => !l.bozza), bozze = lezioni.filter((l) => l.bozza);
   const restano = daPubblicare().map((id) => st.lezioni.get(id)).filter((l) => !lezioni.includes(l));
   const frasi = [];
-  if (fuori.length) frasi.push(fuori.length === 1 ? `Hai pubblicato ${nomi(fuori)}.` : `Hai pubblicato ${fuori.length} lezioni.`);
+  if (fuori.length) frasi.push(fuori.length === 1 ? `Hai pubblicato ${nomi(fuori)}.` : `Hai pubblicato ${fuori.length} testi.`);
   if (bozze.length) frasi.push(bozze.length === 1 ? `La bozza ${nomi(bozze)} è su GitHub, ma non è visibile sul sito.` : `${bozze.length} bozze sono su GitHub, ma non sono visibili sul sito.`);
   if (!lezioni.length) frasi.push(testi[BIB] && testi[SITO] ? 'Hai pubblicato la bibliografia e le impostazioni del sito.' : testi[BIB] ? 'Hai pubblicato la bibliografia.' : 'Hai pubblicato le impostazioni del sito.');
   if (!soloBozze) frasi.push('Il sito si aggiorna fra un paio di minuti.');
-  if (restano.length) frasi.push(restano.length === 1 ? `Resta da pubblicare ${nomi(restano)}.` : `Restano da pubblicare altre ${restano.length} lezioni.`);
+  if (restano.length) frasi.push(restano.length === 1 ? `Resta da pubblicare ${nomi(restano)}.` : `Restano da pubblicare altri ${restano.length} testi.`);
   return frasi.join(' ');
 }
 
-/** Pubblica in un solo commit le lezioni indicate, le loro immagini, i PDF e le novità di bibliografia e sito */
+/** Pubblica in un solo commit i testi indicati, le loro immagini, i PDF e le novità di bibliografia e sito */
 async function manda(...ids) {
   salvaAdesso();
   if (palestra) {
@@ -725,7 +751,7 @@ async function manda(...ids) {
     }
   }
   if (!scrivi.length) return avvisa('Non c\'è niente da pubblicare.');
-  const messaggio = (soloBozze ? '[skip ci] ' : '') + (lezioni.length > 1 ? `Lezioni: ${lezioni.map((l) => senzaSegni(l.titolo)).join(', ')}` : lezioni.length ? `Lezione: ${senzaSegni(lezioni[0].titolo)}` : st.bibSporca ? 'Bibliografia' : 'Impostazioni del sito');
+  const messaggio = (soloBozze ? '[skip ci] ' : '') + (lezioni.length > 1 ? `Materiali: ${lezioni.map((l) => senzaSegni(l.titolo)).join(', ')}` : lezioni.length ? `${TIPI[lezioni[0].tipo][0]}: ${senzaSegni(lezioni[0].titolo)}` : st.bibSporca ? 'Bibliografia' : 'Impostazioni del sito');
   occupa(true);
   try {
     let cambiati = await pubblica(st.conto, { messaggio, scrivi, noti });
@@ -752,19 +778,19 @@ async function manda(...ids) {
 }
 async function elimina(id) {
   const l = st.lezioni.get(id), via = `${CARTELLA}${id}.md`;
-  if (!(await chiediConferma('Eliminare la lezione?', `«${esc(senzaSegni(l.titolo))}» sparirà dal sito. ${st.oid[via] ? 'La troverai ancora nella cronologia di GitHub.' : 'Non è mai stata pubblicata: non potrai recuperarla.'}`, 'Elimina'))) return;
+  if (!(await chiediConferma('Eliminare il testo?', `«${esc(senzaSegni(l.titolo))}» sparirà dal sito. ${st.oid[via] ? 'Lo troverai ancora nella cronologia di GitHub.' : 'Non è mai stato pubblicato: non potrai recuperarlo.'}`, 'Elimina'))) return;
   if (st.conto && st.oid[via]) {
     occupa(true);
-    try { await pubblica(st.conto, { messaggio: `Elimina la lezione: ${senzaSegni(l.titolo)}`, togli: [via], noti: { [via]: st.oid[via] }, forza: true }); }
+    try { await pubblica(st.conto, { messaggio: `Elimina: ${senzaSegni(l.titolo)}`, togli: [via], noti: { [via]: st.oid[via] }, forza: true }); }
     catch (e) { occupa(false); return avvisa(e.message, true); }
     delete st.oid[via];
   }
   daSalvare = null;
   st.lezioni.delete(id);
-  st.sito.home = st.sito.home.filter((x) => x !== id); // sul sito un nome senza lezione è ignorato
+  st.sito.home = st.sito.home.filter((x) => x !== id); // sul sito un nome senza testo è ignorato
   scorda('lez:' + id);
   vai('lezioni');
-  avvisa('Lezione eliminata.');
+  avvisa('Testo eliminato.');
 }
 
 /* ---------- Bibliografia ---------- */
@@ -795,7 +821,7 @@ function mettiVoce(voce, vecchia) {
   const t = st.bibTesto, v = vecchia && leggiBib(t).find((x) => x.chiave === vecchia);
   cambiaBib(v ? t.slice(0, v.inizio) + scriviVoce(voce) + t.slice(v.fine) : `${t.trimEnd()}\n\n${scriviVoce(voce)}\n`.trimStart());
 }
-const TIPI = { book: 'Libro', article: 'Articolo di rivista', incollection: 'Saggio in un volume', online: 'Pagina web' };
+const TIPI_OPERA = { book: 'Libro', article: 'Articolo di rivista', incollection: 'Saggio in un volume', online: 'Pagina web' };
 const CAMPI = {
   author: ['Autori', 'Cognome, Nome. Se sono più d\'uno, separali con «and».'], title: ['Titolo'], editor: ['A cura di', 'Cognome, Nome'], translator: ['Traduzione di', 'Cognome, Nome'],
   booktitle: ['Titolo del volume'], journal: ['Rivista'], volume: ['Volume'], number: ['Numero'], publisher: ['Editore'], address: ['Città'], year: ['Anno'], origyear: ['Anno dell\'edizione originale'], pages: ['Pagine'], url: ['Indirizzo web'],
@@ -809,7 +835,7 @@ const PER_TIPO = {
 async function modificaVoce(chiave) {
   const v = chiave ? leggiBib(st.bibTesto).find((x) => x.chiave === chiave) : { tipo: 'book', campi: {} };
   const valori = { ...v.campi, journal: v.campi.journal || v.campi.journaltitle, address: v.campi.address || v.campi.location, year: v.campi.year || v.campi.date?.slice(0, 4) };
-  const d = await finestra(chiave ? 'Modifica l\'opera' : 'Aggiungi un\'opera', `<label class="campo"><span>Tipo</span><select name="tipo">${Object.entries({ ...TIPI, ...(TIPI[v.tipo] ? {} : { [v.tipo]: v.tipo }) }).map(([k, n]) => `<option value="${esc(k)}" ${k === v.tipo ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+  const d = await finestra(chiave ? 'Modifica l\'opera' : 'Aggiungi un\'opera', `<label class="campo"><span>Tipo</span><select name="tipo">${Object.entries({ ...TIPI_OPERA, ...(TIPI_OPERA[v.tipo] ? {} : { [v.tipo]: v.tipo }) }).map(([k, n]) => `<option value="${esc(k)}" ${k === v.tipo ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
     ${Object.entries(CAMPI).map(([k, [n, a = '']]) => campo(n, k, valori[k] || '', `autocomplete="off" ${k === 'title' ? 'required' : ''}`, a)).join('')}
     ${campo('Chiave', 'chiave', chiave || '', 'pattern="[\\p{L}\\d_][\\p{L}\\d_:\\-]*" autocapitalize="off" autocomplete="off"', 'Si richiama nel testo con @. Se la lasci vuota la creo io.')}
     ${chiave ? '<button type="button" class="secondario pericolo" data-togli>Togli dalla bibliografia</button>' : ''}`, {
@@ -883,15 +909,15 @@ function vediSito() {
     ${area('Testo della pagina', 'info', s.info || '', 8, '', 'Una riga vuota separa i paragrafi. «## » all\'inizio della riga fa un titolo, «- » un elenco; un collegamento si scrive [testo](https://…).')}
     <p><button type="button" class="secondario" id="vedi-info">Anteprima</button></p>
     <h2>Risorse</h2><p class="aiuto">La pagina con i collegamenti ad altri siti.</p><div id="risorse"></div>
-    <h2>In home</h2><p class="aiuto">Le lezioni su cui stai lavorando con le classi. Le altre restano nel menu «Lezioni».</p>
-    <div id="in-home">${s.percorsi.map((p) => [...st.lezioni.values()].filter((l) => l.percorso === p.id).sort((a, b) => a.ordine - b.ordine).map((l) =>
+    <h2>In home</h2><p class="aiuto">I testi su cui stai lavorando con le classi. Gli altri restano nel menu «Materiali». Gli avvisi compaiono da soli, in cima.</p>
+    <div id="in-home">${s.percorsi.map((p) => [...st.lezioni.values()].filter((l) => l.percorso === p.id && l.tipo !== 'avviso' && !archiviata(l)).sort((a, b) => a.ordine - b.ordine).map((l) =>
       `<label class="spunta"><input type="checkbox" value="${esc(l.id)}" ${s.home.includes(l.id) ? 'checked' : ''}><span>${rendiRiga(l.titolo)}<small>${esc([p.titolo, p.classe].filter(Boolean).join(', '))}${l.bozza ? ', bozza' : ''}</small></span></label>`).join('')).join('')}</div>
     <datalist id="classi">${gia('classe')}</datalist><datalist id="discipline">${gia('disciplina')}</datalist>
-    <h2>Percorsi</h2><p class="aiuto">Ogni percorso raccoglie una serie di lezioni, ha un colore e una pagina sua. Classe e disciplina ordinano il menu: scrivile sempre allo stesso modo.</p>
-    ${s.percorsi.map((p, i) => `<fieldset class="percorso-mod" data-i="${i}" data-colore="${esc(p.colore)}">${campo('Titolo', 'titolo', p.titolo)}
+    <h2>Percorsi</h2><p class="aiuto">Ogni percorso raccoglie una serie di testi, ha un colore e una pagina sua. Se lo archivi, a fine anno per esempio, vanno in archivio anche i suoi testi. Classe e disciplina ordinano il menu: scrivile sempre allo stesso modo.</p>
+    ${s.percorsi.map((p, i) => `<fieldset class="percorso-mod" data-i="${i}" data-colore="${esc(p.colore)}">${p.archiviato ? '<p><em class="bozza">archiviato</em></p>' : ''}${campo('Titolo', 'titolo', p.titolo)}
       <div class="due">${campo('Classe', 'classe', p.classe || '', 'list="classi" autocomplete="off"')}${campo('Disciplina', 'disciplina', p.disciplina || '', 'list="discipline" autocomplete="off"')}<label class="campo"><span>Colore</span><select name="colore">${Object.entries(COLORI).map(([k, n]) => `<option value="${k}" ${k === p.colore ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>
       ${area('Descrizione', 'descrizione', p.descrizione || '', 2)}
-      <button type="button" class="secondario" data-su ${i ? '' : 'disabled'}>Sposta in alto</button> <button type="button" class="secondario pericolo" data-via>Togli</button></fieldset>`).join('')}
+      <button type="button" class="secondario" data-su ${i ? '' : 'disabled'}>Sposta in alto</button> <button type="button" class="secondario" data-archivia>${p.archiviato ? 'Ripristina' : 'Archivia'}</button> <button type="button" class="secondario pericolo" data-via>Togli</button></fieldset>`).join('')}
     <button type="button" class="secondario" id="altro">Aggiungi un percorso</button></div>`;
   $('#pubblica').onclick = () => manda();
   $('#vedi-info').onclick = () => finestra('Info', `<div class="prosa">${rendi(s.info || '', { bib: st.bib, risolvi }).html || '<p class="aiuto">La pagina è ancora vuota.</p>'}</div>`, { conferma: '', annulla: 'Chiudi' });
@@ -916,9 +942,17 @@ function vediSito() {
     vediSito();
   };
   $$('[data-su]').forEach((b) => (b.onclick = () => { const i = +b.closest('[data-i]').dataset.i; s.percorsi.splice(i - 1, 0, ...s.percorsi.splice(i, 1)); tocca(); vediSito(); }));
+  $$('[data-archivia]').forEach((b) => (b.onclick = () => {
+    const p = s.percorsi[+b.closest('[data-i]').dataset.i], y = scrollY;
+    if (p.archiviato) delete p.archiviato; else p.archiviato = true;
+    tocca();
+    vediSito();
+    scrollTo(0, y);
+    avvisa(`«${p.titolo}» ${p.archiviato ? 'è in archivio' : 'è di nuovo in vista'}: tocca «Pubblica» per aggiornare il sito.`);
+  }));
   $$('[data-via]').forEach((b) => (b.onclick = async () => {
     const i = +b.closest('[data-i]').dataset.i, n = [...st.lezioni.values()].filter((l) => l.percorso === s.percorsi[i].id).length;
-    if (n && !(await chiediConferma('Togliere il percorso?', `Contiene ${n === 1 ? 'una lezione, che passerà' : `${n} lezioni, che passeranno`} sotto «Altre lezioni».`, 'Togli'))) return;
+    if (n && !(await chiediConferma('Togliere il percorso?', `Contiene ${n === 1 ? 'un testo, che passerà' : `${n} testi, che passeranno`} sotto «Altri materiali».`, 'Togli'))) return;
     s.percorsi.splice(i, 1);
     tocca();
     vediSito();

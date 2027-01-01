@@ -1,5 +1,6 @@
 ---
 titolo: I voti
+tipo: riflessione
 percorso: materiali-comuni
 ordine: 2
 data: 2026-12-31

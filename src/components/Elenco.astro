@@ -1,0 +1,17 @@
+---
+// Un elenco di testi. Solo le lezioni hanno un numero; gli altri dicono che cosa sono.
+import { via } from '../lib/contenuti.js';
+import { TIPI, dataEstesa } from '../lib/lezione.js';
+import { rendiRiga } from '../lib/rendi.js';
+const { testi, archivio = false } = Astro.props;
+const numeri = !archivio && testi.some((l) => l.n);
+const sopra = (l) => (archivio ? [l.p.titolo, dataEstesa(l.data)] : l.tipo === 'lezione' ? [] : [TIPI[l.tipo][0], l.tipo === 'avviso' && dataEstesa(l.data)]).filter(Boolean).join(', ');
+---
+<ol class:list={['elenco', { 'senza-numeri': !numeri }]}>
+  {testi.map((l) => (
+    <li data-fino={(!archivio && l.tipo === 'avviso' && l.fino) || undefined} data-dopo={l.dopo || undefined} hidden={!!l.dopo}><a href={via(`/lezioni/${l.id}/`)}>
+      {numeri && <span class="n">{l.n || ''}</span>}
+      <span class="voce-testo">{sopra(l) && <small>{sopra(l)}</small>}<strong set:html={rendiRiga(l.titolo)} />{l.bozza && <em class="bozza">bozza</em>}{l.sommario && <span set:html={rendiRiga(l.sommario)} />}</span>
+    </a></li>
+  ))}
+</ol>

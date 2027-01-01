@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Elenco from '../components/Elenco.astro';
+import { archivioDa, archivioTesti } from '../lib/contenuti.js';
+---
+<Base titolo="Archivio">
+  <section class="largo pagina archivio">
+    <h1>Archivio</h1>
+    {archivioTesti.map((g) => (
+      <section data-dopo={g.dopo || undefined} hidden={!!g.dopo}><h2>{g.titolo}</h2><Elenco testi={g.testi} archivio /></section>
+    ))}
+    {(!archivioTesti.length || archivioDa) && <p data-fino={archivioDa || undefined}>L'archivio è vuoto.</p>}
+  </section>
+</Base>

@@ -1,5 +1,6 @@
 ---
 titolo: "Per cominciare: ragioniamo di scuola"
+tipo: riflessione
 percorso: materiali-comuni
 ordine: 1
 data: 2027-01-01

@@ -1,6 +1,6 @@
 # Oto
 
-Template Astro per siti didattici: lezioni da proiettare in classe e da studiare a casa, scritte anche dal telefono nell'editor `/admin/`. Interfaccia, testi, nomi nel codice e commit sono in italiano; chi usa il sito riceve il «tu».
+Template Astro per siti didattici: lezioni e altri materiali da proiettare in classe e da studiare a casa, scritti anche dal telefono nell'editor `/admin/`. Interfaccia, testi, nomi nel codice e commit sono in italiano; chi usa il sito riceve il «tu».
 
 Questo repository viene copiato per intero da ogni docente che crea un sito. Qui sta solo ciò che serve a lui: niente guida, sito del progetto o lezioni d'esempio, che vivono in `oto-sito`.
 
@@ -21,7 +21,9 @@ Questo repository viene copiato per intero da ogni docente che crea un sito. Qui
 ## Decisioni da rispettare
 
 - Bibliografia: autore, titolo in corsivo, editore, città e anno. L'editore precede sempre la città.
-- La home mostra solo le lezioni elencate in `home` dentro `sito.json`. Il menu «Lezioni» le contiene tutte, per classe, disciplina e percorso.
+- I tipi di testo sono cinque: lezione, riflessione, scheda, segnalazione, avviso. Stanno in `TIPI`, in `src/lib/lezione.js`; un file senza `tipo` è una lezione. Solo le lezioni sono numerate. Nel codice e negli indirizzi (`/lezioni/…`) si dice «lezione» per tutti: gli indirizzi non cambiano, perché gli studenti li hanno già.
+- La home mostra gli avvisi, sempre in cima, e i testi elencati in `home` dentro `sito.json`. Il menu «Materiali» li contiene tutti, per classe, disciplina e percorso.
+- Un testo è in archivio se ha `archiviato: true`, se lo ha il suo percorso o se è un avviso scaduto (`fino`). Esce da home, menu e percorso, ma resta pubblico al suo indirizzo e nella pagina «Archivio». La scadenza la controlla anche il browser (`data-fino`, `data-dopo`), perché il sito può non essere ricostruito quel giorno.
 - È un template Astro: ognuno pubblica il sito come preferisce. Niente pulsanti, istruzioni o file di configurazione per un servizio di pubblicazione.
 - «Pubblica» fa un solo commit, per non ricostruire il sito più volte. Una bozza mai uscita si salva con `[skip ci]` all'inizio del messaggio.
 - L'editor si apre solo dopo il collegamento a GitHub, e il sito non vi rimanda: i visitatori non devono trovarlo. Fa eccezione la palestra.
