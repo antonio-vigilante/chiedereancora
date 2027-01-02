@@ -1,7 +1,7 @@
 {
   "titolo": "Chiedere ancora",
   "descrizione": "Un sito didattico di Filosofia e Scienze Umane",
-  "docente": "Antonio Vigilante",
+  "docente": "",
   "intestazione": "Antonio Vigilante",
   "scuola": " ",
   "sitoScuola": " ",
@@ -24,8 +24,8 @@
     },
     {
       "id": "classe-seconda",
-      "titolo": "Classe seconda",
-      "classe": "",
+      "titolo": "Platone",
+      "classe": "Seconda ",
       "disciplina": "Scienze umane ",
       "descrizione": "",
       "colore": "azzurro"
